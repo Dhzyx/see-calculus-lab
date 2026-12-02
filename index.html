@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <meta name="description" content="用交互图形探索函数极限、导数、定积分、泰勒近似和反函数。">
+  <title>看见微积分 · 高等数学交互实验室</title>
+  <link rel="stylesheet" href="./lab.css">
+  <script defer src="./boot.js"></script>
+  <script defer src="./functions.js"></script>
+  <script defer src="./editor.js"></script>
+  <script defer src="./inverse.js"></script>
+  <script defer src="./lab.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand"><span class="mark" aria-hidden="true">∫</span><span>看见微积分</span></div>
+      <button class="share" id="share" type="button">复制实验链接</button>
+      <span id="share-status" class="sr-only" role="status"></span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="site-title">
+      <canvas class="wave" id="wave" aria-hidden="true" width="880" height="330"></canvas>
+      <p class="eyebrow">高等数学 / 交互实验室</p>
+      <h1 id="site-title">看见<span>微积分</span></h1>
+      <p class="lede">写下一个函数，拖动参数，观察它的变化。</p>
+    </section>
+    <nav class="topics" aria-label="选择实验">
+      <a href="#limit"><span aria-hidden="true">lim</span>函数极限</a>
+      <a href="#derivative"><span aria-hidden="true">f′</span>导数</a>
+      <a href="#integral"><span aria-hidden="true">∫</span>定积分</a>
+      <a href="#taylor"><span aria-hidden="true">Σ</span>泰勒近似</a>
+      <a href="#inverse"><span aria-hidden="true">f⁻¹</span>反函数</a>
+    </nav>
+    <section class="experiment" aria-labelledby="experiment-title">
+      <div class="experiment-head">
+        <h2 id="experiment-title">一个没有函数值的极限</h2>
+        <p id="question">从左右两侧靠近 x = 1 时，两个取样点的高度会趋近同一个值吗？</p>
+      </div>
+      <div class="panels">
+        <figure class="graph-panel">
+          <div class="graph-head">
+            <h3>函数图形 <span id="plotted-function"></span></h3>
+            <div id="legend" class="legend" aria-label="图例"></div>
+          </div>
+          <div class="canvas-wrap"><canvas id="plot" role="img" aria-label="实验坐标图"></canvas>
+            <div id="load-state" role="status"><span id="load-message">正在加载实验图形…</span> <a id="retry-load" href="">重新加载</a></div>
+          </div>
+          <figcaption id="caption"></figcaption>
+        </figure>
+        <aside class="control-panel" aria-labelledby="control-title">
+          <div class="control-head">
+            <h3 id="control-title">实验参数</h3>
+            <button class="reset" id="reset" type="button">重置</button>
+          </div>
+          <form id="editor">
+            <label for="expression">编辑函数 <i>f (x)</i></label>
+            <fieldset id="domain" hidden>
+              <legend>原函数定义区间</legend>
+              <label>左端点 <input id="domain-start" type="number" step="any" value="0"></label>
+              <label>右端点 <input id="domain-end" type="number" step="any" value="2"></label>
+            </fieldset>
+            <div class="entry"><input id="expression" maxlength="200" autocomplete="off" spellcheck="false" aria-describedby="syntax feedback"><button>应用</button></div>
+            <details id="syntax"><summary>表达式写法</summary><p>例如 x²、2^x、sqrt(x)、sin(x)。支持四则运算、括号、乘方、sin、cos、tan、exp、ln、sqrt 及常数 pi、e。也可以输入 y = x² 或 f(x) = x²。</p></details>
+            <small id="feedback" role="status"></small>
+          </form>
+          <button id="try-counterexample" type="button" class="reset" hidden>试试 x² 在 [−2, 2] 上的情形</button>
+          <button id="try-tangent" type="button" class="reset" hidden>正切主值分支</button>
+          <div id="formula" class="formula"></div>
+          <div id="controls" class="controls"></div>
+          <dl id="readings" class="readings"></dl>
+          <div id="branch-actions" hidden>
+            <h3>限制定义域</h3>
+            <div class="branch-buttons">
+              <button id="branch-left" class="reset" type="button"></button>
+              <button id="branch-right" class="reset" type="button"></button>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <div class="observation">
+        <div class="observation-icon" aria-hidden="true">✦</div>
+        <div>
+          <h3>观察要点</h3>
+          <p id="observation"></p>
+        </div>
+      </div>
+    </section>
+    <noscript><p>请启用 JavaScript 以操作实验图形。</p></noscript>
+  </main>
+  <footer class="wrap">看见微积分 <span aria-hidden="true">·</span> 一元微积分交互实验</footer>
+</body>
+</html>
